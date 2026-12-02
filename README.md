@@ -24,3 +24,15 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Android Studio
+
+Install Android Studio with its Android SDK, then create the native project once and open it:
+
+```sh
+npm install
+npm run android:setup
+npm run android:open
+```
+
+`android:setup` builds the offline web app and creates `android/`. After changing the app, run `npm run android:sync` to refresh the native project before opening it again.

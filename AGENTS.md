@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Native packaging
+- Keep Capacitor's `webDir` aligned with the production client output and sync Android from that bundle so the native app remains self-contained and offline-capable.

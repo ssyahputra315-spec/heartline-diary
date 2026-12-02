@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "My Love Diary" },
       { name: "description", content: "A private, offline diary for your relationship — moods, memories, love letters and little moments." },
       { property: "og:title", content: "My Love Diary" },
@@ -117,6 +117,42 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    let cancelled = false;
+    let removeBackButtonListener: (() => void) | undefined;
+
+    const registerNativeBackButton = async () => {
+      const { Capacitor } = await import("@capacitor/core");
+      if (!Capacitor.isNativePlatform()) return;
+
+      const { App } = await import("@capacitor/app");
+      const listener = await App.addListener("backButton", ({ canGoBack }) => {
+        if (canGoBack) {
+          window.history.back();
+        } else {
+          void App.exitApp();
+        }
+      });
+
+      if (cancelled) {
+        void listener.remove();
+      } else {
+        removeBackButtonListener = () => {
+          void listener.remove();
+        };
+      }
+    };
+
+    void registerNativeBackButton().catch((error: unknown) => {
+      console.error("Could not register the native back button", error);
+    });
+
+    return () => {
+      cancelled = true;
+      removeBackButtonListener?.();
+    };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
