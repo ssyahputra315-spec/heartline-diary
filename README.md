@@ -27,7 +27,7 @@ npm run dev
 
 ## Android Studio
 
-Install Android Studio with its Android SDK, then create the native project once and open it:
+The Android Studio project is included in `android/`. Install Android Studio with its Android SDK, sync the offline app bundle, and open the project:
 
 ```sh
 npm install
@@ -35,4 +35,4 @@ npm run android:setup
 npm run android:open
 ```
 
-`android:setup` builds the offline web app and creates `android/`. After changing the app, run `npm run android:sync` to refresh the native project before opening it again.
+`android:setup` builds and copies the offline web app into `android/`. After changing the app, run `npm run android:sync` to refresh the native project before opening it again.
